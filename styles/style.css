@@ -21,7 +21,7 @@
   display: grid;
   justify-items: center;
   gap: 20px;
-  margin-block-end: 100px;
+  margin-block-end: clamp(98px, 100.7px - 0.188vw, 100px);
   border: 2px solid currentColor;
   padding-block: clamp(120px, 117.18px + 0.751vw, 128px);
   font-family: var(--accent-font, monospace);
@@ -127,7 +127,6 @@
     -webkit-text-stroke: 1px var(--label-stroke, #fff);
     text-stroke: 1px var(--label-stroke, #fff);
     text-shadow: none;
-    paint-order: stroke fill;
   }
 }
 
@@ -147,6 +146,7 @@
 .card__icon-button {
   display: grid;
   place-items: center;
+  block-size: 38px;
   border: 2px solid transparent;
   padding: 0;
   background-color: transparent;
@@ -164,7 +164,7 @@
 
 .like-icon {
   display: block;
-  block-size: 34px;
+  margin-block: -1px;
   overflow: visible;
   transform-origin: center;
 }
@@ -221,7 +221,7 @@
 
 .save-button {
   justify-self: center;
-  padding: 15px 20px;
+  padding: 15px 18px;
 }
 
 .dialog {
