@@ -218,3 +218,68 @@
 .card__like-button {
   min-inline-size: 130px;
 }
+
+.save-button {
+  justify-self: center;
+  padding: 15px 20px;
+}
+
+.dialog {
+  inline-size: min(357px, 100% - 34px);
+  border: 2px solid currentColor;
+  padding: 30px;
+  color: var(--ink, #000);
+  font-family: var(--accent-font, monospace);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  background-color: var(--paper, #fff);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.dialog__form {
+  grid-column: 1 / -1;
+}
+
+.dialog__button {
+  inline-size: 100%;
+  text-transform: uppercase;
+}
+
+.page:has(.dialog[open]) {
+  overflow: hidden;
+}
+
+@media (width <= 375px) {
+  .header__logo {
+    font-size: min(13.067vw, 3.0625rem);
+  }
+
+  .card__label {
+    inset-inline-end: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+  }
+
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    padding-inline: clamp(16px, 10.67vw, 40px);
+    overflow-wrap: anywhere;
+  }
+}
