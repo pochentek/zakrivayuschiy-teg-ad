@@ -38,3 +38,183 @@
   font-size: clamp(0.875rem, 0.677rem + 0.845vw, 1.4375rem);
   font-weight: 400;
 }
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 50px;
+}
+
+.card {
+  border: 2px solid currentColor;
+  overflow-wrap: anywhere;
+  background-color: var(--paper, #fff);
+}
+
+.card__title {
+  padding: 4px 10px;
+  font-size: inherit;
+  font-variation-settings: 'wght' var(--heading-weight, 700);
+  line-height: 22px;
+}
+
+.card__media {
+  position: relative;
+  isolation: isolate;
+  border-block: 2px solid currentColor;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card__image_departure {
+  filter: saturate(1.15);
+}
+
+.card__image_flight {
+  filter: grayscale(0.55);
+}
+
+.card__image_summit {
+  filter: contrast(1.15);
+}
+
+.card__image_city {
+  filter: hue-rotate(25deg);
+}
+
+.card__image_camp {
+  filter: brightness(1.25);
+}
+
+.card__image_turn {
+  filter: sepia(0.45);
+}
+
+.card__image_rain {
+  filter: saturate(0.8) brightness(1.12);
+}
+
+.card__image_dawn {
+  filter: contrast(1.08) saturate(1.2);
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  max-inline-size: 90%;
+  opacity: 0.5;
+  font-family: var(--accent-font, monospace);
+  font-size: 14px;
+  line-height: 1;
+  text-shadow:
+    1px 0 var(--label-stroke, #fff),
+    -1px 0 var(--label-stroke, #fff),
+    0 1px var(--label-stroke, #fff),
+    0 -1px var(--label-stroke, #fff);
+  text-transform: uppercase;
+  mix-blend-mode: hard-light;
+}
+
+@supports (text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke, #fff);
+    text-stroke: 1px var(--label-stroke, #fff);
+    text-shadow: none;
+    paint-order: stroke fill;
+  }
+}
+
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 21px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  border: 2px solid transparent;
+  padding: 0;
+  background-color: transparent;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink, #000);
+}
+
+.like-icon {
+  display: block;
+  block-size: 34px;
+  overflow: visible;
+  transform-origin: center;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 38px;
+  border: 2px solid currentColor;
+  padding: 10px 12px;
+  font-family: var(--accent-font, monospace);
+  font-size: 14px;
+  line-height: 1;
+  background-color: var(--paper, #fff);
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--ink, #000);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink, #000);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  color: var(--button-text-color, #fff);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+}
